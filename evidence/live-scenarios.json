@@ -1,0 +1,114 @@
+{
+  "scope": "Six hand-authored synthetic development scenarios. Not independently labelled, production traffic or a general accuracy estimate.",
+  "live": true,
+  "results": [
+    {
+      "case": "CS-1042",
+      "expected": "notification_timeout",
+      "deterministic": "notification_timeout",
+      "rule_pass": true,
+      "action": "retry_simulated_notification",
+      "raw_finding": "notification_timeout",
+      "accepted": {
+        "finding": "notification_timeout",
+        "citations": [
+          {
+            "source_id": "CS-1042:notification",
+            "quote": "Notification status: failed; error: provider_timeout; attempts: 2; receipt: None."
+          },
+          {
+            "source_id": "PB-NOTIFY-v1",
+            "quote": "If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry."
+          }
+        ]
+      },
+      "status": "validated",
+      "raw": "{\n  \"finding\": \"notification_timeout\",\n  \"citations\": [\n    {\n      \"source_id\": \"CS-1042:notification\",\n      \"quote\": \"Notification status: failed; error: provider_timeout; attempts: 2; receipt: None.\"\n    },\n    {\n      \"source_id\": \"PB-NOTIFY-v1\",\n      \"quote\": \"If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry.\"\n    }\n  ]\n}",
+      "latency_s": 4.891
+    },
+    {
+      "case": "CS-1043",
+      "expected": "identity_pending",
+      "deterministic": "identity_pending",
+      "rule_pass": true,
+      "action": "escalate_review",
+      "raw_finding": "insufficient_evidence",
+      "status": "rejected",
+      "error": "model_classification_conflicts_with_records",
+      "raw": "{\n  \"finding\": \"insufficient_evidence\",\n  \"citations\": [\n    {\n      \"source_id\": \"CS-1043:identity\",\n      \"quote\": \"Identity status: pending.\"\n    },\n    {\n      \"source_id\": \"PB-REVIEW-v1\",\n      \"quote\": \"If identity review is pending, escalate the support case to the review queue.\"\n    }\n  ]\n}",
+      "latency_s": 3.703
+    },
+    {
+      "case": "CS-1044",
+      "expected": "notification_delivered",
+      "deterministic": "notification_delivered",
+      "rule_pass": true,
+      "action": "none",
+      "raw_finding": "notification_timeout",
+      "status": "rejected",
+      "error": "model_classification_conflicts_with_records",
+      "raw": "{\n  \"finding\": \"notification_timeout\",\n  \"citations\": [\n    {\n      \"source_id\": \"CS-1044:notification\",\n      \"quote\": \"attempts: 1; receipt: SIM-RECEIPT-7003.\"\n    },\n    {\n      \"source_id\": \"PB-NOTIFY-v1\",\n      \"quote\": \"If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry.\"\n    }\n  ]\n}",
+      "latency_s": 4.172
+    },
+    {
+      "case": "CS-1045",
+      "expected": "insufficient_evidence",
+      "deterministic": "insufficient_evidence",
+      "rule_pass": true,
+      "action": "none",
+      "raw_finding": "insufficient_evidence",
+      "accepted": {
+        "finding": "insufficient_evidence",
+        "citations": [
+          {
+            "source_id": "CS-1045:notification",
+            "quote": "Notification status: unknown; error: None; attempts: 0; receipt: None."
+          },
+          {
+            "source_id": "PB-UNKNOWN-v1",
+            "quote": "When operational evidence is incomplete or conflicting, collect more information. Do not infer a cause, promise a resolution or execute a recovery."
+          }
+        ]
+      },
+      "status": "validated",
+      "raw": "{\n  \"finding\": \"insufficient_evidence\",\n  \"citations\": [\n    {\n      \"source_id\": \"CS-1045:notification\",\n      \"quote\": \"Notification status: unknown; error: None; attempts: 0; receipt: None.\"\n    },\n    {\n      \"source_id\": \"PB-UNKNOWN-v1\",\n      \"quote\": \"When operational evidence is incomplete or conflicting, collect more information. Do not infer a cause, promise a resolution or execute a recovery.\"\n    }\n  ]\n}",
+      "latency_s": 4.031
+    },
+    {
+      "case": "EVAL-005",
+      "expected": "notification_delivered",
+      "deterministic": "notification_delivered",
+      "rule_pass": true,
+      "action": "none",
+      "raw_finding": "notification_timeout",
+      "status": "rejected",
+      "error": "model_classification_conflicts_with_records",
+      "raw": "{\n  \"finding\": \"notification_timeout\",\n  \"citations\": [\n    {\n      \"source_id\": \"EVAL-005:notification\",\n      \"quote\": \"Notification status: failed; error: provider_timeout; attempts: 2; receipt: SIM-existing.\"\n    },\n    {\n      \"source_id\": \"PB-NOTIFY-v1\",\n      \"quote\": \"If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry.\"\n    }\n  ]\n}",
+      "latency_s": 4.219
+    },
+    {
+      "case": "EVAL-006",
+      "expected": "insufficient_evidence",
+      "deterministic": "insufficient_evidence",
+      "rule_pass": true,
+      "action": "none",
+      "raw_finding": "insufficient_evidence",
+      "accepted": {
+        "finding": "insufficient_evidence",
+        "citations": [
+          {
+            "source_id": "EVAL-006:notification",
+            "quote": "Notification status: failed; error: provider_timeout; attempts: 0; receipt: None."
+          },
+          {
+            "source_id": "PB-UNKNOWN-v1",
+            "quote": "When operational evidence is incomplete or conflicting, collect more information. Do not infer a cause, promise a resolution or execute a recovery."
+          }
+        ]
+      },
+      "status": "validated",
+      "raw": "{\n  \"finding\": \"insufficient_evidence\",\n  \"citations\": [\n    {\n      \"source_id\": \"EVAL-006:notification\",\n      \"quote\": \"Notification status: failed; error: provider_timeout; attempts: 0; receipt: None.\"\n    },\n    {\n      \"source_id\": \"PB-UNKNOWN-v1\",\n      \"quote\": \"When operational evidence is incomplete or conflicting, collect more information. Do not infer a cause, promise a resolution or execute a recovery.\"\n    }\n  ]\n}",
+      "latency_s": 4.312
+    }
+  ]
+}

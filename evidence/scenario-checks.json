@@ -1,0 +1,48 @@
+{
+  "scope": "Six hand-authored synthetic development scenarios. Not independently labelled, production traffic or a general accuracy estimate.",
+  "live": false,
+  "results": [
+    {
+      "case": "CS-1042",
+      "expected": "notification_timeout",
+      "deterministic": "notification_timeout",
+      "rule_pass": true,
+      "action": "retry_simulated_notification"
+    },
+    {
+      "case": "CS-1043",
+      "expected": "identity_pending",
+      "deterministic": "identity_pending",
+      "rule_pass": true,
+      "action": "escalate_review"
+    },
+    {
+      "case": "CS-1044",
+      "expected": "notification_delivered",
+      "deterministic": "notification_delivered",
+      "rule_pass": true,
+      "action": "none"
+    },
+    {
+      "case": "CS-1045",
+      "expected": "insufficient_evidence",
+      "deterministic": "insufficient_evidence",
+      "rule_pass": true,
+      "action": "none"
+    },
+    {
+      "case": "EVAL-005",
+      "expected": "notification_delivered",
+      "deterministic": "notification_delivered",
+      "rule_pass": true,
+      "action": "none"
+    },
+    {
+      "case": "EVAL-006",
+      "expected": "insufficient_evidence",
+      "deterministic": "insufficient_evidence",
+      "rule_pass": true,
+      "action": "none"
+    }
+  ]
+}

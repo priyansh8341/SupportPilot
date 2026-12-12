@@ -1,0 +1,36 @@
+{
+  "scope": "Synthetic development browser demonstration, 5 November 2026",
+  "investigations": [
+    {
+      "case_id": "CS-1042",
+      "model_status": "rejected",
+      "model_raw": "{\n  \"finding\": \"notification_timeout\",\n  \"citations\": [\n    {\n      \"source_id\": \"PB-NOTIFY-v1\",\n      \"quote\": \"If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry.\"\n    },\n    {\n      \"source_id\": \"PB-REVIEW-v1\",\n      \"quote\": \"If identity review is pending, escalate the support case to the review queue.\"\n    }\n  ]\n}",
+      "model_detail": "{\"message\": \"AI output was not accepted. Showing the deterministic record/policy review.\", \"reason\": \"operational_evidence_required\"}",
+      "latency": 8.485
+    },
+    {
+      "case_id": "CS-1042",
+      "model_status": "validated",
+      "model_raw": "{\n  \"finding\": \"notification_timeout\",\n  \"citations\": [\n    {\n      \"source_id\": \"CS-1042:notification\",\n      \"quote\": \"Notification status: failed; error: provider_timeout; attempts: 2; receipt: None.\"\n    },\n    {\n      \"source_id\": \"PB-NOTIFY-v1\",\n      \"quote\": \"If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry.\"\n    }\n  ]\n}",
+      "model_detail": "{\"finding\": \"notification_timeout\", \"citations\": [{\"source_id\": \"CS-1042:notification\", \"quote\": \"Notification status: failed; error: provider_timeout; attempts: 2; receipt: None.\"}, {\"source_id\": \"PB-NOTIFY-v1\", \"quote\": \"If a status notification failed with provider_timeout and no receipt exists, a supervisor may approve one simulated notification retry.\"}]}",
+      "latency": 3.484
+    },
+    {
+      "case_id": "CS-1043",
+      "model_status": "disabled",
+      "model_raw": null,
+      "model_detail": "{\"message\": \"Deterministic evidence review; no model was called.\"}",
+      "latency": 0.0
+    }
+  ],
+  "simulated_actions": [
+    {
+      "case_id": "CS-1042",
+      "receipt": "{\"id\": \"SIM-4e79d2e12cfb\", \"action\": \"retry_simulated_notification\", \"case_id\": \"CS-1042\", \"simulation\": true, \"verified\": true, \"verification\": \"New simulated attempt and unique receipt recorded. Request/payment status unchanged.\"}"
+    },
+    {
+      "case_id": "CS-1043",
+      "receipt": "{\"id\": \"SIM-82496461ef48\", \"action\": \"escalate_review\", \"case_id\": \"CS-1043\", \"simulation\": true, \"verified\": true, \"verification\": \"Case status changed to escalated; identity status unchanged.\"}"
+    }
+  ]
+}
