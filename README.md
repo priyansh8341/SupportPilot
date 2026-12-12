@@ -1,6 +1,6 @@
 # SupportPilot
 
-A synthetic customer-support and internal-operations investigation workspace, built with AI assistance. Independent project; not a Deriv product or integration.
+A local workspace for reviewing support incidents and testing approval-controlled recovery on synthetic cases.
 
 **Example.** A support agent investigates a failed notification. The workspace shows the delivery record, relevant runbook and a suggested classification. A supervisor can approve a simulated retry and inspect the resulting receipt and audit entry.
 
@@ -66,6 +66,6 @@ These are local database effects. No remote delivery, funds movement, identity d
 - No real user study, production load test or customer-outcome metrics claimed.
 - No guarantee of comprehensive prompt-injection resistance. Model isolation, fixed evidence scope and server-side action checks are the meaningful boundaries.
 
-## Design provenance
+## Related project
 
-Developed with AI assistance using FastAPI, Pydantic, SQLite and Ollama. SupportPilot adapts approval and verification patterns from [EventOps](https://github.com/priyansh8341/EventOps) for support cases. The [demo guide](DEMO_GUIDE.md) covers role permissions, recovery and fallback behavior.
+SupportPilot adapts approval and verification patterns from [EventOps](https://github.com/priyansh8341/EventOps) for support cases. The [demo guide](DEMO_GUIDE.md) covers role permissions, recovery and fallback behavior.
